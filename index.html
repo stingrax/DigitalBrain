@@ -1,0 +1,757 @@
+<!DOCTYPE html><html lang="en"><head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>CreatorFlow - Turn Your Creative Passion Into a Profitable Business</title>
+    <meta name="description" content="AI-powered platform that helps content creators build sustainable businesses through automated workflows, revenue optimization, and data-driven insights."/>
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Tiempos+Headline:wght@700;800&amp;display=swap" rel="stylesheet"/>
+    
+    <!-- Core Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/typed.js/2.0.12/typed.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/js/splide.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.7.0/p5.min.js"></script>
+    <link rel="stylesheet" href="https://unpkg.com/splitting@1.0.6/dist/splitting.css"/>
+    <script src="https://unpkg.com/splitting@1.0.6/dist/splitting.min.js"></script>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'deep-navy': '#1a1d29',
+                        'soft-white': '#fafafa',
+                        'charcoal': '#2d3748',
+                        'purple-gradient': {
+                            from: '#667eea',
+                            to: '#764ba2'
+                        },
+                        'teal-accent': '#38b2ac',
+                        'warm-gray': '#718096'
+                    },
+                    fontFamily: {
+                        'display': ['Tiempos Headline', 'serif'],
+                        'body': ['Inter', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        .gradient-text {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .glassmorphism {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+        
+        .animate-float {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        .bg-pattern {
+            background-image: radial-gradient(circle at 1px 1px, rgba(102, 126, 234, 0.1) 1px, transparent 0);
+            background-size: 20px 20px;
+        }
+        
+        #p5-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: -1;
+        }
+    </style>
+<script src="https://statics.moonshot.cn/sdk/preview-widgets.min.js" defer=""></script></head>
+<body class="font-body bg-soft-white text-charcoal overflow-x-hidden">
+    <!-- P5.js Background Canvas -->
+    <div id="p5-background"></div>
+    
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 glassmorphism">
+        <div class="max-w-6xl mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 bg-gradient-to-r from-purple-gradient-from to-purple-gradient-to rounded-lg flex items-center justify-center">
+                        <span class="text-white font-bold text-lg">CF</span>
+                    </div>
+                    <span class="font-display font-bold text-xl text-deep-navy">CreatorFlow</span>
+                </div>
+                
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#demo" class="text-charcoal hover:text-purple-gradient-from transition-colors">Demo</a>
+                    <a href="pricing.html" class="text-charcoal hover:text-purple-gradient-from transition-colors">Pricing</a>
+                    <a href="about.html" class="text-charcoal hover:text-purple-gradient-from transition-colors">About</a>
+                    <button class="bg-gradient-to-r from-purple-gradient-from to-purple-gradient-to text-white px-6 py-2 rounded-lg hover:shadow-lg transition-all">
+                        Start Free Trial
+                    </button>
+                </div>
+                
+                <button class="md:hidden text-charcoal" id="mobile-menu-btn">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Hero Section -->
+    <section class="pt-24 pb-16 px-6 relative">
+        <div class="max-w-6xl mx-auto">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div class="space-y-8">
+                    <h1 class="font-display font-bold text-5xl lg:text-6xl leading-tight">
+                        <span class="gradient-text" id="typed-text"></span>
+                    </h1>
+                    
+                    <p class="text-xl text-warm-gray leading-relaxed max-w-lg">
+                        AI-powered platform that automates your creator business, optimizes revenue streams, and provides data-driven insights to scale your content empire.
+                    </p>
+                    
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <button class="bg-gradient-to-r from-purple-gradient-from to-purple-gradient-to text-white px-8 py-4 rounded-lg font-semibold hover:shadow-xl transition-all transform hover:scale-105">
+                            Start Free Trial
+                        </button>
+                        <button class="border-2 border-purple-gradient-from text-purple-gradient-from px-8 py-4 rounded-lg font-semibold hover:bg-purple-gradient-from hover:text-white transition-all">
+                            Watch Demo
+                        </button>
+                    </div>
+                    
+                    <div class="flex items-center space-x-6 text-sm text-warm-gray">
+                        <div class="flex items-center space-x-2">
+                            <div class="w-2 h-2 bg-teal-accent rounded-full"></div>
+                            <span>No credit card required</span>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <div class="w-2 h-2 bg-teal-accent rounded-full"></div>
+                            <span>30-day free trial</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="relative">
+                    <div class="animate-float">
+                        <img src="resources/dashboard-hero.png" alt="CreatorFlow Dashboard" class="w-full h-auto rounded-2xl shadow-2xl"/>
+                    </div>
+                    <div class="absolute -top-4 -right-4 w-24 h-24 bg-gradient-to-r from-teal-accent to-purple-gradient-to rounded-full opacity-20 animate-pulse"></div>
+                    <div class="absolute -bottom-4 -left-4 w-32 h-32 bg-gradient-to-r from-purple-gradient-from to-teal-accent rounded-full opacity-10 animate-pulse" style="animation-delay: 1s;"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Stats Section -->
+    <section class="py-16 bg-pattern">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div class="text-center">
+                    <div class="text-4xl font-display font-bold gradient-text mb-2">$205B</div>
+                    <div class="text-warm-gray">Creator Economy Market</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-4xl font-display font-bold gradient-text mb-2">200M+</div>
+                    <div class="text-warm-gray">Content Creators Worldwide</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-4xl font-display font-bold gradient-text mb-2">4%</div>
+                    <div class="text-warm-gray">Earn Over $100K Annually</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-4xl font-display font-bold gradient-text mb-2">91%</div>
+                    <div class="text-warm-gray">Use AI Tools in 2024</div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Problem Statement -->
+    <section class="py-20 px-6">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="font-display font-bold text-4xl mb-6">The Creator Economy Challenge</h2>
+                <p class="text-xl text-warm-gray max-w-3xl mx-auto">
+                    While the creator economy is booming, most creators struggle to turn their passion into a sustainable business. 
+                    The tools exist, but they&#39;re fragmented, expensive, and don&#39;t address the core business challenges.
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="card-hover bg-white p-8 rounded-2xl shadow-lg">
+                    <div class="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mb-6">
+                        <svg class="w-8 h-8 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1"></path>
+                        </svg>
+                    </div>
+                    <h3 class="font-display font-bold text-xl mb-4">Revenue Fragmentation</h3>
+                    <p class="text-warm-gray">Creators juggle 7+ income streams across multiple platforms, making it impossible to track performance and optimize effectively.</p>
+                </div>
+                
+                <div class="card-hover bg-white p-8 rounded-2xl shadow-lg">
+                    <div class="w-16 h-16 bg-orange-100 rounded-full flex items-center justify-center mb-6">
+                        <svg class="w-8 h-8 text-orange-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="font-display font-bold text-xl mb-4">Time Management Crisis</h3>
+                    <p class="text-warm-gray">41% of creators cite time management as their biggest challenge, spending 20+ hours weekly on business tasks instead of creating.</p>
+                </div>
+                
+                <div class="card-hover bg-white p-8 rounded-2xl shadow-lg">
+                    <div class="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mb-6">
+                        <svg class="w-8 h-8 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="font-display font-bold text-xl mb-4">Data Overload</h3>
+                    <p class="text-warm-gray">Multiple analytics platforms provide conflicting data, making it difficult to make informed business decisions about content and strategy.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Solution Overview -->
+    <section class="py-20 px-6 bg-gradient-to-br from-purple-50 to-teal-50">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="font-display font-bold text-4xl mb-6">The CreatorFlow Solution</h2>
+                <p class="text-xl text-warm-gray max-w-3xl mx-auto">
+                    An AI-powered platform that automates your creator business, optimizes revenue streams, 
+                    and provides the business intelligence you need to scale sustainably.
+                </p>
+            </div>
+            
+            <div class="grid lg:grid-cols-2 gap-12 items-center mb-16">
+                <div>
+                    <h3 class="font-display font-bold text-3xl mb-6">AI-Powered Content Intelligence</h3>
+                    <ul class="space-y-4">
+                        <li class="flex items-start space-x-3">
+                            <div class="w-6 h-6 bg-teal-accent rounded-full flex items-center justify-center mt-1">
+                                <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <div class="font-semibold">Smart Scheduling</div>
+                                <div class="text-warm-gray">AI analyzes audience behavior to optimize posting times</div>
+                            </div>
+                        </li>
+                        <li class="flex items-start space-x-3">
+                            <div class="w-6 h-6 bg-teal-accent rounded-full flex items-center justify-center mt-1">
+                                <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <div class="font-semibold">Performance Prediction</div>
+                                <div class="text-warm-gray">Predict which content will perform best before publishing</div>
+                            </div>
+                        </li>
+                        <li class="flex items-start space-x-3">
+                            <div class="w-6 h-6 bg-teal-accent rounded-full flex items-center justify-center mt-1">
+                                <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <div class="font-semibold">Cross-Platform Optimization</div>
+                                <div class="text-warm-gray">Automatically adapts content for each platform</div>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                <div>
+                    <img src="resources/ai-optimization.png" alt="AI Content Optimization" class="w-full h-auto rounded-2xl shadow-lg"/>
+                </div>
+            </div>
+            
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div class="order-2 lg:order-1">
+                    <img src="resources/revenue-dashboard.png" alt="Revenue Analytics" class="w-full h-auto rounded-2xl shadow-lg"/>
+                </div>
+                <div class="order-1 lg:order-2">
+                    <h3 class="font-display font-bold text-3xl mb-6">Revenue Optimization Suite</h3>
+                    <ul class="space-y-4">
+                        <li class="flex items-start space-x-3">
+                            <div class="w-6 h-6 bg-purple-600 rounded-full flex items-center justify-center mt-1">
+                                <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <div class="font-semibold">Multi-Stream Tracking</div>
+                                <div class="text-warm-gray">Track all 7+ revenue sources in one unified dashboard</div>
+                            </div>
+                        </li>
+                        <li class="flex items-start space-x-3">
+                            <div class="w-6 h-6 bg-purple-600 rounded-full flex items-center justify-center mt-1">
+                                <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <div class="font-semibold">Brand Deal Pipeline</div>
+                                <div class="text-warm-gray">Manage sponsorship opportunities and negotiations</div>
+                            </div>
+                        </li>
+                        <li class="flex items-start space-x-3">
+                            <div class="w-6 h-6 bg-purple-600 rounded-full flex items-center justify-center mt-1">
+                                <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <div class="font-semibold">Pricing Calculator</div>
+                                <div class="text-warm-gray">AI suggests optimal rates based on engagement data</div>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Interactive Demo Preview -->
+    <section id="demo" class="py-20 px-6">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="font-display font-bold text-4xl mb-6">See CreatorFlow in Action</h2>
+                <p class="text-xl text-warm-gray max-w-3xl mx-auto">
+                    Experience how our AI-powered platform transforms creator businesses with intelligent automation and data-driven insights.
+                </p>
+            </div>
+            
+            <div class="bg-white rounded-3xl shadow-2xl overflow-hidden">
+                <div class="bg-deep-navy p-4 flex items-center space-x-3">
+                    <div class="flex space-x-2">
+                        <div class="w-3 h-3 bg-red-500 rounded-full"></div>
+                        <div class="w-3 h-3 bg-yellow-500 rounded-full"></div>
+                        <div class="w-3 h-3 bg-green-500 rounded-full"></div>
+                    </div>
+                    <div class="text-white text-sm font-medium">creatorflow.ai/demo</div>
+                </div>
+                
+                <div class="p-8">
+                    <div class="grid lg:grid-cols-4 gap-6 mb-8">
+                        <div class="lg:col-span-1">
+                            <nav class="space-y-2">
+                                <a href="#" class="block p-3 rounded-lg bg-purple-100 text-purple-700 font-medium">Dashboard</a>
+                                <a href="#" class="block p-3 rounded-lg hover:bg-gray-100 transition-colors">Content Calendar</a>
+                                <a href="#" class="block p-3 rounded-lg hover:bg-gray-100 transition-colors">Revenue Analytics</a>
+                                <a href="#" class="block p-3 rounded-lg hover:bg-gray-100 transition-colors">Brand Deals</a>
+                            </nav>
+                        </div>
+                        
+                        <div class="lg:col-span-3">
+                            <div class="grid md:grid-cols-3 gap-6 mb-8">
+                                <div class="bg-gradient-to-r from-purple-500 to-purple-600 p-6 rounded-xl text-white">
+                                    <div class="text-sm opacity-90">Monthly Revenue</div>
+                                    <div class="text-3xl font-bold mt-2">$12,450</div>
+                                    <div class="text-sm opacity-90 mt-1">+23% from last month</div>
+                                </div>
+                                <div class="bg-gradient-to-r from-teal-500 to-teal-600 p-6 rounded-xl text-white">
+                                    <div class="text-sm opacity-90">Total Followers</div>
+                                    <div class="text-3xl font-bold mt-2">847K</div>
+                                    <div class="text-sm opacity-90 mt-1">+5.2% growth</div>
+                                </div>
+                                <div class="bg-gradient-to-r from-orange-500 to-orange-600 p-6 rounded-xl text-white">
+                                    <div class="text-sm opacity-90">Engagement Rate</div>
+                                    <div class="text-3xl font-bold mt-2">4.8%</div>
+                                    <div class="text-sm opacity-90 mt-1">Above average</div>
+                                </div>
+                            </div>
+                            
+                            <div class="bg-gray-50 rounded-xl p-6">
+                                <h3 class="font-semibold text-lg mb-4">Revenue Streams Breakdown</h3>
+                                <div id="revenue-chart" style="height: 300px;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12">
+                <a href="demo.html" class="bg-gradient-to-r from-purple-gradient-from to-purple-gradient-to text-white px-8 py-4 rounded-lg font-semibold hover:shadow-xl transition-all inline-block">
+                    Try Interactive Demo
+                </a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Pricing Preview -->
+    <section class="py-20 px-6 bg-gray-50">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="font-display font-bold text-4xl mb-6">Simple, Transparent Pricing</h2>
+                <p class="text-xl text-warm-gray max-w-3xl mx-auto">
+                    Choose the perfect plan for your creator business. All plans include our core AI features and unlimited support.
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="card-hover bg-white p-8 rounded-2xl shadow-lg border border-gray-200">
+                    <div class="text-center mb-8">
+                        <h3 class="font-display font-bold text-2xl mb-2">Starter</h3>
+                        <div class="text-4xl font-bold mb-2">$39<span class="text-lg text-warm-gray">/mo</span></div>
+                        <div class="text-warm-gray">Perfect for growing creators</div>
+                    </div>
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-center space-x-3">
+                            <svg class="w-5 h-5 text-teal-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                            <span>Up to 3 social accounts</span>
+                        </li>
+                        <li class="flex items-center space-x-3">
+                            <svg class="w-5 h-5 text-teal-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                            <span>Basic analytics &amp; scheduling</span>
+                        </li>
+                        <li class="flex items-center space-x-3">
+                            <svg class="w-5 h-5 text-teal-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                            <span>Email support</span>
+                        </li>
+                    </ul>
+                    <button class="w-full border-2 border-purple-gradient-from text-purple-gradient-from py-3 rounded-lg font-semibold hover:bg-purple-gradient-from hover:text-white transition-all">
+                        Start Free Trial
+                    </button>
+                </div>
+                
+                <div class="card-hover bg-white p-8 rounded-2xl shadow-xl border-2 border-purple-gradient-from relative">
+                    <div class="absolute -top-4 left-1/2 transform -translate-x-1/2">
+                        <span class="bg-purple-gradient-from text-white px-4 py-2 rounded-full text-sm font-semibold">Most Popular</span>
+                    </div>
+                    <div class="text-center mb-8">
+                        <h3 class="font-display font-bold text-2xl mb-2">Professional</h3>
+                        <div class="text-4xl font-bold mb-2">$99<span class="text-lg text-warm-gray">/mo</span></div>
+                        <div class="text-warm-gray">For serious creators</div>
+                    </div>
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-center space-x-3">
+                            <svg class="w-5 h-5 text-teal-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                            <span>Up to 10 social accounts</span>
+                        </li>
+                        <li class="flex items-center space-x-3">
+                            <svg class="w-5 h-5 text-teal-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                            <span>Full analytics suite</span>
+                        </li>
+                        <li class="flex items-center space-x-3">
+                            <svg class="w-5 h-5 text-teal-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                            <span>AI content suggestions</span>
+                        </li>
+                        <li class="flex items-center space-x-3">
+                            <svg class="w-5 h-5 text-teal-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                            <span>Priority support</span>
+                        </li>
+                    </ul>
+                    <button class="w-full bg-gradient-to-r from-purple-gradient-from to-purple-gradient-to text-white py-3 rounded-lg font-semibold hover:shadow-lg transition-all">
+                        Start Free Trial
+                    </button>
+                </div>
+                
+                <div class="card-hover bg-white p-8 rounded-2xl shadow-lg border border-gray-200">
+                    <div class="text-center mb-8">
+                        <h3 class="font-display font-bold text-2xl mb-2">Enterprise</h3>
+                        <div class="text-4xl font-bold mb-2">$199<span class="text-lg text-warm-gray">/mo</span></div>
+                        <div class="text-warm-gray">For established creators</div>
+                    </div>
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-center space-x-3">
+                            <svg class="w-5 h-5 text-teal-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                            <span>Unlimited social accounts</span>
+                        </li>
+                        <li class="flex items-center space-x-3">
+                            <svg class="w-5 h-5 text-teal-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                            <span>Advanced AI features</span>
+                        </li>
+                        <li class="flex items-center space-x-3">
+                            <svg class="w-5 h-5 text-teal-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                            <span>Brand deal management</span>
+                        </li>
+                        <li class="flex items-center space-x-3">
+                            <svg class="w-5 h-5 text-teal-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                            <span>Dedicated account manager</span>
+                        </li>
+                    </ul>
+                    <button class="w-full border-2 border-purple-gradient-from text-purple-gradient-from py-3 rounded-lg font-semibold hover:bg-purple-gradient-from hover:text-white transition-all">
+                        Start Free Trial
+                    </button>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12">
+                <a href="pricing.html" class="text-purple-gradient-from font-semibold hover:underline">
+                    View all pricing details →
+                </a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Social Proof -->
+    <section class="py-20 px-6">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="font-display font-bold text-4xl mb-6">Trusted by Top Creators</h2>
+                <p class="text-xl text-warm-gray max-w-3xl mx-auto">
+                    Join thousands of successful creators who have transformed their passion into profitable businesses with CreatorFlow.
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8 mb-16">
+                <div class="bg-white p-8 rounded-2xl shadow-lg">
+                    <div class="flex items-center space-x-4 mb-6">
+                        <img src="resources/creator-community.png" alt="Sarah Chen" class="w-16 h-16 rounded-full object-cover"/>
+                        <div>
+                            <div class="font-semibold text-lg">Sarah Chen</div>
+                            <div class="text-warm-gray">Lifestyle Creator</div>
+                            <div class="text-sm text-warm-gray">847K followers</div>
+                        </div>
+                    </div>
+                    <p class="text-warm-gray mb-4">&#34;CreatorFlow helped me increase my monthly revenue by 180% in just 6 months. The AI insights are game-changing for optimizing my content strategy.&#34;</p>
+                    <div class="flex items-center space-x-2">
+                        <div class="flex text-yellow-400">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path>
+                            </svg>
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path>
+                            </svg>
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path>
+                            </svg>
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path>
+                            </svg>
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path>
+                            </svg>
+                        </div>
+                        <span class="text-sm text-warm-gray">5.0 rating</span>
+                    </div>
+                </div>
+                
+                <div class="bg-white p-8 rounded-2xl shadow-lg">
+                    <div class="flex items-center space-x-4 mb-6">
+                        <img src="resources/creator-workspace.png" alt="Marcus Johnson" class="w-16 h-16 rounded-full object-cover"/>
+                        <div>
+                            <div class="font-semibold text-lg">Marcus Johnson</div>
+                            <div class="text-warm-gray">Tech Reviewer</div>
+                            <div class="text-sm text-warm-gray">2.1M subscribers</div>
+                        </div>
+                    </div>
+                    <p class="text-warm-gray mb-4">&#34;The time savings alone paid for the platform. I went from 30 hours a week on business tasks to just 8 hours. That&#39;s 22 more hours for creating content.&#34;</p>
+                    <div class="flex items-center space-x-2">
+                        <div class="flex text-yellow-400">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path>
+                            </svg>
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path>
+                            </svg>
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path>
+                            </svg>
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path>
+                            </svg>
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path>
+                            </svg>
+                        </div>
+                        <span class="text-sm text-warm-gray">5.0 rating</span>
+                    </div>
+                </div>
+                
+                <div class="bg-white p-8 rounded-2xl shadow-lg">
+                    <div class="flex items-center space-x-4 mb-6">
+                        <img src="resources/ai-optimization.png" alt="Elena Rodriguez" class="w-16 h-16 rounded-full object-cover"/>
+                        <div>
+                            <div class="font-semibold text-lg">Elena Rodriguez</div>
+                            <div class="text-warm-gray">Fitness Influencer</div>
+                            <div class="text-sm text-warm-gray">1.3M followers</div>
+                        </div>
+                    </div>
+                    <p class="text-warm-gray mb-4">&#34;The AI content suggestions helped me increase my engagement rate by 40%. CreatorFlow doesn&#39;t just save time - it makes me a better creator.&#34;</p>
+                    <div class="flex items-center space-x-2">
+                        <div class="flex text-yellow-400">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path>
+                            </svg>
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path>
+                            </svg>
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path>
+                            </svg>
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path>
+                            </svg>
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path>
+                            </svg>
+                        </div>
+                        <span class="text-sm text-warm-gray">5.0 rating</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center">
+                <div class="inline-flex items-center space-x-8 text-warm-gray">
+                    <div class="text-center">
+                        <div class="text-2xl font-bold text-deep-navy">10,000+</div>
+                        <div class="text-sm">Active Creators</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-2xl font-bold text-deep-navy">$50M+</div>
+                        <div class="text-sm">Revenue Tracked</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-2xl font-bold text-deep-navy">95%</div>
+                        <div class="text-sm">Customer Satisfaction</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- CTA Section -->
+    <section class="py-20 px-6 bg-gradient-to-r from-purple-gradient-from to-purple-gradient-to">
+        <div class="max-w-4xl mx-auto text-center">
+            <h2 class="font-display font-bold text-4xl text-white mb-6">
+                Ready to Transform Your Creator Business?
+            </h2>
+            <p class="text-xl text-purple-100 mb-8 max-w-2xl mx-auto">
+                Join thousands of creators who are already using CreatorFlow to build sustainable, profitable businesses. Start your free trial today.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <button class="bg-white text-purple-gradient-from px-8 py-4 rounded-lg font-semibold hover:shadow-xl transition-all transform hover:scale-105">
+                    Start Free Trial
+                </button>
+                <button class="border-2 border-white text-white px-8 py-4 rounded-lg font-semibold hover:bg-white hover:text-purple-gradient-from transition-all">
+                    Schedule Demo
+                </button>
+            </div>
+            <div class="mt-8 text-purple-100 text-sm">
+                No credit card required • 30-day free trial • Cancel anytime
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer class="bg-deep-navy text-white py-16 px-6">
+        <div class="max-w-6xl mx-auto">
+            <div class="grid md:grid-cols-4 gap-8 mb-12">
+                <div>
+                    <div class="flex items-center space-x-3 mb-6">
+                        <div class="w-10 h-10 bg-gradient-to-r from-purple-gradient-from to-purple-gradient-to rounded-lg flex items-center justify-center">
+                            <span class="text-white font-bold text-lg">CF</span>
+                        </div>
+                        <span class="font-display font-bold text-xl">CreatorFlow</span>
+                    </div>
+                    <p class="text-gray-400 mb-6">
+                        Empowering content creators to build sustainable businesses through AI-powered automation and data-driven insights.
+                    </p>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-6">Product</h4>
+                    <ul class="space-y-3 text-gray-400">
+                        <li><a href="#" class="hover:text-white transition-colors">Features</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Pricing</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Demo</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">API</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-6">Company</h4>
+                    <ul class="space-y-3 text-gray-400">
+                        <li><a href="#" class="hover:text-white transition-colors">About</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Blog</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Careers</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-6">Resources</h4>
+                    <ul class="space-y-3 text-gray-400">
+                        <li><a href="#" class="hover:text-white transition-colors">Help Center</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Community</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Creator Guide</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Privacy Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-700 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <div class="text-gray-400 text-sm">
+                    © 2024 CreatorFlow. All rights reserved.
+                </div>
+                <div class="flex items-center space-x-6 mt-4 md:mt-0">
+                    <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"></path>
+                        </svg>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"></path>
+                        </svg>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"></path>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+    
+    <script src="main.js"></script>
+
+</body></html>
